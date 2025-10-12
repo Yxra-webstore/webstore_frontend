@@ -29,6 +29,12 @@ header img {
   margin: 0 auto; /* Ensures centering */
 }
 
+/* Auth pages tweaks */
+.auth-container input[type="email"],
+.auth-container input[type="password"] {
+  outline: none;
+}
+
 #nav-link {
   display: flex;
   gap: 1.5rem;
