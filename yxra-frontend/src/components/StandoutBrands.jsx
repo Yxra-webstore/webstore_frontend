@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 
 const StandoutBrands = () => {
@@ -39,23 +39,23 @@ const StandoutBrands = () => {
     },
   ];
 
-  const handlePrevious = () => {
+  const handlePrevious = useCallback(() => {
     if (isTransitioning) return;
     setIsTransitioning(true);
     setTimeout(() => {
       setCurrentSet((prev) => (prev === 0 ? imageSets.length - 1 : prev - 1));
       setIsTransitioning(false);
     }, 300);
-  };
+  }, [isTransitioning, imageSets.length]);
 
-  const handleNext = () => {
+  const handleNext = useCallback(() => {
     if (isTransitioning) return;
     setIsTransitioning(true);
     setTimeout(() => {
       setCurrentSet((prev) => (prev === imageSets.length - 1 ? 0 : prev + 1));
       setIsTransitioning(false);
     }, 300);
-  };
+  }, [isTransitioning, imageSets.length]);
 
   // Auto-advance every 5 seconds
   useEffect(() => {
@@ -63,7 +63,7 @@ const StandoutBrands = () => {
       handleNext();
     }, 5000);
     return () => clearInterval(interval);
-  }, [currentSet]);
+  }, [currentSet, handleNext]);
 
   const currentImages = imageSets[currentSet];
 
